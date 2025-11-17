@@ -1,7 +1,7 @@
 <template>
   <div class="auth-container">
     <div class="auth-card">
-      <h2 class="title">Welcome to Your Todo App</h2>
+      <h2 class="title">Welcome</h2>
 
       <form v-if="isSignIn" @submit.prevent="handleSignIn" class="auth-form">
         <h3>Sign In</h3>
@@ -57,31 +57,30 @@
 
 <script setup>
 import { ref } from 'vue';
-import { useUserStore } from '../store/user';
+import { useUserStore } from '../store/user.js';
 import { useRouter } from 'vue-router';
 
-// Get the user store and router
+
 const userStore = useUserStore();
 const router = useRouter();
 
-// State for toggling between sign in and sign up forms
-const isSignIn = ref(true); // Start on the Sign In view
 
-// Form data
+const isSignIn = ref(true); 
+
+
 const email = ref('');
 const password = ref('');
 
-// Error and message handling
+
 const authError = ref(null);
 const authMessage = ref(null);
 
-// Sign Up Function
 const handleSignUp = async () => {
   authError.value = null;
   authMessage.value = null;
   try {
     await userStore.signUp(email.value, password.value);
-    // Show message to check email, as required by the brief
+    
     authMessage.value = 'Sign up successful! Please check your email to confirm.';
     email.value = '';
     password.value = '';
@@ -90,12 +89,12 @@ const handleSignUp = async () => {
   }
 };
 
-// Sign In Function
+
 const handleSignIn = async () => {
   authError.value = null;
   try {
     await userStore.signIn(email.value, password.value);
-    // On successful sign-in, redirect to the dashboard
+    
     router.push({ name: 'dashboard' });
   } catch (error) {
     authError.value = error.message;
@@ -104,7 +103,7 @@ const handleSignIn = async () => {
 </script>
 
 <style scoped>
-/* Main Layout */
+
 .auth-container {
   display: flex;
   justify-content: center;
@@ -113,7 +112,7 @@ const handleSignIn = async () => {
   background-color: #f0f2f5;
 }
 
-/* Card Styling */
+
 .auth-card {
   background: white;
   padding: 40px;
@@ -130,7 +129,6 @@ const handleSignIn = async () => {
   font-size: 1.8em;
 }
 
-/* Form Elements */
 .auth-form {
   display: flex;
   flex-direction: column;
@@ -146,7 +144,7 @@ const handleSignIn = async () => {
 }
 
 .primary-button {
-  background-color: #007bff;
+  background-color: #4a90e2;
   color: white;
   padding: 12px;
   border: none;
@@ -157,10 +155,10 @@ const handleSignIn = async () => {
 }
 
 .primary-button:hover {
-  background-color: #0056b3;
+  background-color: #3a7bd5;
 }
 
-/* Messages and Toggle */
+
 .message {
   padding: 10px;
   border-radius: 4px;
@@ -187,7 +185,7 @@ const handleSignIn = async () => {
 }
 
 .toggle-link {
-  color: #007bff;
+  color: #4a90e2;
   text-decoration: none;
   font-weight: bold;
 }

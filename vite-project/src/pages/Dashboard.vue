@@ -59,7 +59,7 @@
               <button @click="handleToggleComplete(task)" class="incomplete-button">
                 Un-do
               </button>
-              <button disabled class="edit-button disabled-button">Edit</button>
+              <button disabled class="edit-button disabled-button">Edit</button> 
               <button @click="handleDeleteTask(task.id)" class="delete-button">
                 Delete
               </button>
@@ -75,28 +75,25 @@
 
 <script setup>
 import { ref, onMounted, computed } from 'vue';
-import { useUserStore } from '../store/user';
-import { useTaskStore } from '../store/task';
+import { useUserStore } from '../store/user.js';
+import { useTaskStore } from '../store/task.js';
 import { useRouter } from 'vue-router';
 
-// 1. Setup Stores and Router
+
 const userStore = useUserStore();
 const taskStore = useTaskStore();
 const router = useRouter();
 
-// New task form data
 const newTaskTitle = ref('');
 
-// --- Editing state variables ---
 const editingId = ref(null);
 const editingTitle = ref('');
 
-// 2. Fetch Tasks when component mounts
 onMounted(() => {
   taskStore.fetchTasks();
 });
 
-// 3. Computed properties for filtering tasks
+
 const activeTasks = computed(() => {
   if (!taskStore.tasks) return [];
   return taskStore.tasks.filter(task => !task.is_complete);
@@ -107,9 +104,7 @@ const completedTasks = computed(() => {
   return taskStore.tasks.filter(task => task.is_complete);
 });
 
-// 4. CRUD Action Handlers
 
-// Add a new task (CREATE)
 const handleAddTask = async () => {
   if (!newTaskTitle.value.trim()) return; 
   try {
@@ -120,7 +115,7 @@ const handleAddTask = async () => {
   }
 };
 
-// Toggle complete/incomplete status (UPDATE)
+
 const handleToggleComplete = async (task) => {
   try {
     await taskStore.updateTaskStatus(task.id, !task.is_complete);
@@ -129,7 +124,7 @@ const handleToggleComplete = async (task) => {
   }
 };
 
-// Delete a task (DELETE)
+
 const handleDeleteTask = async (taskId) => {
   if (!confirm('Are you sure you want to delete this task permanently?')) return;
   try {
@@ -139,30 +134,28 @@ const handleDeleteTask = async (taskId) => {
   }
 };
 
-// --- Editing Functions (UPDATE) ---
 
-// Function to set up the edit state
 const startEdit = (task) => {
   editingId.value = task.id;
   editingTitle.value = task.title;
 };
 
-// Function to save the updated title
+
 const handleUpdateTask = async (taskId) => {
   if (!editingTitle.value.trim()) return;
   try {
     await taskStore.updateTaskTitle(taskId, editingTitle.value);
-    editingId.value = null; // Exit editing state
+    editingId.value = null;
   } catch (error) {
     console.error('Error updating task title:', error.message);
   }
 };
 
-// Sign out (LOGOUT)
+
 const handleSignOut = async () => {
   try {
     await userStore.signOut();
-    router.push({ name: 'auth' }); // Redirects to the login page on success
+    router.push({ name: 'auth' }); 
   } catch (error) {
     console.error('Error signing out:', error.message);
   }
@@ -170,17 +163,17 @@ const handleSignOut = async () => {
 </script>
 
 <style scoped>
-/* Color Palette */
+
 :root {
-  --primary-color: #4a90e2; /* Blue */
-  --secondary-color: #50e3c2; /* Teal */
-  --danger-color: #ff4136; /* Red */
+  --primary-color: #4a90e2;
+  --secondary-color: #50e3c2; 
+  --danger-color: #ff4136; 
   --text-color: #333;
   --bg-color: #f8f8f8;
   --card-bg: #fff;
 }
 
-/* Base Styles */
+
 .dashboard-container {
   max-width: 800px;
   margin: 0 auto;
@@ -198,7 +191,7 @@ const handleSignOut = async () => {
 }
 
 .sign-out-button {
-  background: var(--danger-color);
+  background: red;
   color: white;
   border: none;
   padding: 8px 15px;
@@ -211,7 +204,7 @@ const handleSignOut = async () => {
   background: #cc0000;
 }
 
-/* Task Input Form */
+
 .task-form {
   display: flex;
   margin-bottom: 40px;
@@ -227,7 +220,7 @@ const handleSignOut = async () => {
 }
 
 .add-button {
-  background: var(--primary-color);
+  background-color:blue ;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -241,7 +234,7 @@ const handleSignOut = async () => {
   background: #3a7bd5;
 }
 
-/* Task Lists */
+
 .list-title {
   border-bottom: 1px solid #ddd;
   padding-bottom: 5px;
@@ -286,7 +279,7 @@ const handleSignOut = async () => {
   font-style: italic;
 }
 
-/* Task Actions & Buttons */
+
 .task-actions {
   display: flex;
   gap: 8px;
@@ -298,21 +291,21 @@ const handleSignOut = async () => {
 }
 
 .incomplete-button {
-  background: #ffc107; /* Yellow */
+  background: #ffc107; 
   color: var(--text-color);
 }
 
 .edit-button {
-  background: #6c757d; /* Gray */
+  background: black; 
   color: white;
 }
 
 .delete-button {
-  background: var(--danger-color);
+  background-color:red;
   color: white;
 }
 
-.complete-button, .incomplete-button, .edit-button, .delete-button {
+.complete-button, .incomplete-button, .edit-button, .delete-button, .save-button, .cancel-button {
   border: none;
   padding: 6px 10px;
   border-radius: 4px;
@@ -325,7 +318,7 @@ const handleSignOut = async () => {
   cursor: not-allowed;
 }
 
-/* Editing Mode Styles */
+
 .edit-mode {
   width: 100%;
 }
@@ -346,12 +339,5 @@ const handleSignOut = async () => {
 .cancel-button {
   background: #ccc;
   color: var(--text-color);
-}
-
-.save-button, .cancel-button {
-  border: none;
-  padding: 8px 12px;
-  border-radius: 4px;
-  cursor: pointer;
 }
 </style>
